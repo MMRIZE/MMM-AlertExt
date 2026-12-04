@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "iconifyURL": {
+      "type": "string",
+      "format": "uri",
+      "default": "https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js",
+      "description": "URL of the Iconify browser script"
+    },
+    "template": {
+      "type": "string",
+      "default": "./template.html",
+      "description": "Path to the custom alert message template"
+    },
+    "useIconify": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable Iconify icons in addition to Font Awesome and HTML"
+    },
+    "defaultMaxStack": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 10,
+      "description": "Default maximum number of messages in a slot"
+    },
+    "slotMaxStack": {
+      "type": "object",
+      "default": {
+        "top-center": 1,
+        "bottom-center": 5
+      },
+      "propertyNames": {
+        "enum": [
+          "top-left",
+          "top-right",
+          "top-center",
+          "bottom-left",
+          "bottom-center",
+          "bottom-right",
+          "popover"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "description": "Optional stack limit override per alert slot"
+    },
+    "modularConfig": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "Optional path to an ECMAScript modular configuration"
+    },
+    "message": {
+      "$ref": "#/$defs/behavior",
+      "default": {
+        "disabled": false,
+        "slot": "bottom-right",
+        "duration": 10000,
+        "klass": "message"
+      },
+      "description": "Behavior for AX_MESSAGE notifications"
+    },
+    "alert": {
+      "$ref": "#/$defs/behavior",
+      "default": {
+        "disabled": false,
+        "slot": "popover",
+        "duration": 30000,
+        "klass": "alert",
+        "icon": "fa-solid fa-bell"
+      },
+      "description": "Behavior for SHOW_ALERT notifications"
+    },
+    "alertNotification": {
+      "$ref": "#/$defs/behavior",
+      "default": {
+        "disabled": false,
+        "slot": "top-right",
+        "duration": 10000,
+        "klass": "alertNotification",
+        "icon": "fa-bell"
+      },
+      "description": "Behavior for SHOW_ALERT notification-type messages"
+    },
+    "log": {
+      "$ref": "#/$defs/behavior",
+      "default": {
+        "disabled": true,
+        "slot": "bottom-left",
+        "duration": 10000
+      },
+      "description": "Behavior for intercepted console log messages"
+    },
+    "notification": {
+      "$ref": "#/$defs/behavior",
+      "default": {
+        "disabled": true,
+        "slot": "top-right",
+        "duration": 10000,
+        "klass": "notification"
+      },
+      "description": "Behavior for general MagicMirror notifications"
+    },
+    "exception": {
+      "$ref": "#/$defs/behavior",
+      "default": {
+        "disabled": true,
+        "slot": "bottom-center",
+        "duration": 30000,
+        "icon": "fa fa-bug"
+      },
+      "description": "Behavior for browser errors and unhandled rejections"
+    }
+  },
+  "$defs": {
+    "behavior": {
+      "type": "object",
+      "properties": {
+        "disabled": {
+          "type": "boolean",
+          "description": "Disable this message behavior"
+        },
+        "slot": {
+          "type": "string",
+          "enum": [
+            "top-left",
+            "top-right",
+            "top-center",
+            "bottom-left",
+            "bottom-center",
+            "bottom-right",
+            "popover"
+          ],
+          "description": "Screen slot used to display messages"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Display duration in milliseconds; 0 disables automatic dismissal"
+        },
+        "klass": {
+          "type": ["string", "array"],
+          "items": { "type": "string" },
+          "description": "CSS class name or class-name array"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Font Awesome class, Iconify identifier, HTML, or text"
+        }
+      }
+    }
+  }
+}
