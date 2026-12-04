@@ -17,6 +17,12 @@ cd <MagicMirror Directory>/modules
 git clone https://github.com/MMRIZE/MMM-AlertExt
 ```
 
+## Update
+```sh
+cd ~/MagicMirror/modules/MMM-AlertExt
+git pull
+```
+
 ## Configuration
 > By the purpose of this module, you don't need the `default alert` module in your config. remove it from the config.
 
