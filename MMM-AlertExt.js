@@ -14,7 +14,7 @@ Module.register('MMM-AlertExt', {
       slot: 'bottom-right',
       duration: 10000,
       klass: 'message',
-      converter: (payload, sender) => payload,
+      converter: (payload) => payload,
     },
     alert: {
       disabled: false,
@@ -22,7 +22,7 @@ Module.register('MMM-AlertExt', {
       duration: 30000,
       klass: 'alert',
       icon: 'fa-solid fa-bell',
-      converter: (payload, sender) => {
+      converter: (payload) => {
         const messageBody = document.createElement('div')
         if (payload.imageUrl) {
           const image = document.createElement('img')
@@ -49,7 +49,7 @@ Module.register('MMM-AlertExt', {
       duration: 10000,
       klass: 'alertNotification',
       icon: 'fa-bell',
-      converter: (payload, sender) => {
+      converter: (payload) => {
         return {
           title: payload.title,
           message: payload.message,
@@ -146,7 +146,6 @@ Module.register('MMM-AlertExt', {
     const converter = (...args) => this.config.exception.converter(...args)
     window.addEventListener('error', (msg, url, lineNo, columnNo, error) => {
       const location = `${url.split('/').at(-1)}:${lineNo}:${columnNo}`
-      const context = [  ]
       message(converter('System Error', location, msg, error), 'exception')
     })
 
@@ -159,11 +158,10 @@ Module.register('MMM-AlertExt', {
   },
 
   prepareLog: async function () {
-    const logLevel = config.logLevel
     const message = (...args) => this.message(...args)
     const converter = (...args) => this.config.log.converter(...args)
     Log = new Proxy(Log, {
-      get: (target, prop, receiver) => {
+      get: (target, prop) => {
         if (!(prop in target)) return target[ prop ]
         return (...args) => {
           const stack = new Error().stack.split('\n').slice(2)
@@ -313,7 +311,7 @@ Module.register('MMM-AlertExt', {
         die() {
           const axMessage = this.shadowRoot.querySelector('.ax-message')
           axMessage.classList.add('ax-message-die')
-          axMessage.onanimationend = async (event) => {
+          axMessage.onanimationend = async () => {
             await this.#callback('DIED', this.id)
             this.#callback = null
             this.parentNode.removeChild(this)
@@ -436,7 +434,7 @@ Module.register('MMM-AlertExt', {
   showPopover: function (axMessage) {
     const opened = document.querySelectorAll('[popover-opened]')
     opened.forEach((popover) => {
-      o.hidePopover()
+      popover.hidePopover()
     })
 
     axMessage.popover = 'auto'
@@ -447,7 +445,7 @@ Module.register('MMM-AlertExt', {
     if (life > 0) {
       axMessage.setAttribute('duration', 0)
       setTimeout(() => {
-        axMessage.ontransitionend = (event) => {
+        axMessage.ontransitionend = () => {
           axMessage.die()
         }
         axMessage.hidePopover()

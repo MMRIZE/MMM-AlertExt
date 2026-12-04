@@ -4,7 +4,7 @@ const config = {
         slot: 'top-center',
         duration: 0,
         klass: 'message',
-        converter: (payload, sender) => {
+        converter: (payload) => {
             return payload
         }
     }
