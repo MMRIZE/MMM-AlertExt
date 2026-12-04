@@ -393,6 +393,27 @@ ax-message.info {
 }
 ```
 
+### Styling elements inside `ax-message`
+
+The custom element exposes its shadow DOM elements as CSS parts. They can be styled from `css/custom.css` without replacing the template.
+```css
+ax-message::part(container) {
+  border-radius: 2px;
+}
+
+ax-message::part(icon) {
+  width: 3rem;
+}
+
+ax-message::part(title) {
+  text-transform: uppercase;
+}
+
+ax-message::part(message) {
+  font-size: 0.9em;
+}
+```
+
 ### Redefine of custom HTML element `ax-message`
 `ax-message` is a custom element to display a complex message object on the MagicMirror. You can regard it as an HTML element like `div` or `img` tag.
 Its look and structure are defined in `template.html`. If you are experienced, you can redefine this custom element for your purpose. (you may not need any explanation from me. :D)

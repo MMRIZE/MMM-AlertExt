@@ -115,14 +115,14 @@
     text-align: center;
   }
 </style>
-<div class="ax-message">
-  <div class="icon">
+<div class="ax-message" part="container">
+  <div class="icon" part="icon">
     <slot name="icon"></slot>
   </div>
-  <div class="title">
+  <div class="title" part="title">
     <slot name="title"></slot>
   </div>
-  <div class="message">
+  <div class="message" part="message">
     <slot name="message"></slot>
   </div>
 </div>
